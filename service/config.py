@@ -1,1 +1,0 @@
-DATA_PATH = r"data\SO TAY SINH VIEN K51.pdf"

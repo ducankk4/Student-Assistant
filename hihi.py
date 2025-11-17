@@ -1,10 +1,12 @@
-import logging
+from src.rag_service import RAGService
 
-logging.basicConfig(level= logging.INFO, format = '%(asctime)s - %(levelname)s - %(name)s - %(message)s')
-
-
-logger = logging.getLogger(__name__)
-logger.setLevel(logging.INFO)
-
-logger.info("this is my first log message")
-logger.warning("this is my first warning message")
+if __name__ == "__main__":
+    rag = RAGService(db_name="chroma")
+    query = "Sinh viên ngành công nghệ thông tin học mấy năm thì ra trường"
+    docs  = rag.get_relevant_documents(query)
+    if docs:
+        for doc in docs:
+            print(doc)
+            print("---------------------------")
+    else:
+        print("No relevant documents found.")

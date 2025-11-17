@@ -2,3 +2,5 @@ venv/
 .env
 __pycache__/
 notebooks/
+vector_store/
+app.log
